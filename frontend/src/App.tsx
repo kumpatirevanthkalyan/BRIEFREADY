@@ -40,7 +40,7 @@ type WorkspaceState = {
   selectedBrief: SavedBrief | null
 }
 
-const API_URL = 'http://127.0.0.1:8000'
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 const STORAGE_KEY = 'briefready_saved_briefs'
 const WORKSPACE_KEY = 'briefready_workspace'
 
