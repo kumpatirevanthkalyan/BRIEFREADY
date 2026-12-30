@@ -29,7 +29,7 @@ type SavedBrief = {
   date: string
 }
 
-type Tab = 'Overview' | 'New Analysis' | 'Saved Briefs'
+type Tab = 'Overview' | 'New Analysis' | 'Saved Briefs' | 'Profile'
 
 type WorkspaceState = {
   request: string
@@ -43,6 +43,17 @@ type WorkspaceState = {
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 const STORAGE_KEY = 'briefready_saved_briefs'
 const WORKSPACE_KEY = 'briefready_workspace'
+const PROFILE_KEY = 'briefready_profile'
+
+type UserProfile = {
+  name: string
+  email: string
+  role: string
+  team: string
+  focus: string
+  username?: string
+  phone?: string
+}
 
 const samples = [
   'Build an e-commerce website with user login and online payments.',
@@ -175,10 +186,11 @@ function loadWorkspace(): Partial<WorkspaceState> {
     if (!parsed || typeof parsed !== 'object') return {}
 
     const validTabs: Tab[] = [
-      'Overview',
-      'New Analysis',
-      'Saved Briefs',
-    ]
+  'Overview',
+  'New Analysis',
+  'Saved Briefs',
+  'Profile',
+]
 
     return {
       request: typeof parsed.request === 'string'
@@ -416,7 +428,31 @@ function App() {
 
   const [selectedBrief, setSelectedBrief] = useState<SavedBrief | null>(null)
   const [saveMessage, setSaveMessage] = useState('')
+  const [profile, setProfile] = useState<UserProfile>(() => {
+  const defaultProfile: UserProfile = {
+    name: 'Kumpati Revanth Kalyan',
+    email: '',
+    role: 'Team Lead',
+    team: 'KAIRO',
+    focus: 'UI/UX · Frontend · Backend · AI Integration · Testing',
+  }
 
+  try {
+    const stored = localStorage.getItem(PROFILE_KEY)
+    return stored
+      ? { ...defaultProfile, ...JSON.parse(stored) }
+      : defaultProfile
+  } catch {
+    return defaultProfile
+  }
+})
+useEffect(() => {
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
+  } catch {
+    setSaveMessage('Unable to save profile in browser storage.')
+  }
+}, [profile])
   useEffect(() => {
     let cancelled = false
 
@@ -952,8 +988,12 @@ function App() {
 
           <div className="intro-top">
             <div className="intro-brand">
-              <span>B.</span> BRIEFREADY
-            </div>
+<img
+  src="/briefready-logo.png"
+  alt="BRIEFREADY"
+  className="intro-logo"
+/>
+BRIEFREADY            </div>
             <span className="intro-version">
               PROJECT INTELLIGENCE / 2026
             </span>
@@ -1027,8 +1067,11 @@ function App() {
         <main className="app-shell">
           <header className="topbar">
             <div className="breadcrumb">
-              <span className="brand-mark">B.</span>
-              <span className="brand-name">
+<img
+  src="/briefready-logo.png"
+  alt="BRIEFREADY"
+  className="brand-mark"
+/>              <span className="brand-name">
                 BRIEF<span>READY</span>
               </span>
               <span className="breadcrumb-divider">/</span>
@@ -1061,13 +1104,15 @@ function App() {
             </nav>
 
             <div className="top-right">
-              <div
-                className="avatar"
-                title={`API: ${apiStatus}`}
-                aria-label={`API status: ${apiStatus}`}
-              >
-                K
-              </div>
+              <button
+  type="button"
+  className="avatar"
+  title={`Open profile · API: ${apiStatus}`}
+  aria-label="Open profile"
+  onClick={() => navigateTo('Profile')}
+>
+  {profile.name.trim().charAt(0).toUpperCase() || 'K'}
+</button>
             </div>
           </header>
 
@@ -1568,7 +1613,109 @@ function App() {
                   )}
                 </section>
               )}
+{activeTab === 'Profile' && (
+  <section className="profile-page">
+    <span className="eyebrow">ACCOUNT / SETTINGS</span>
 
+    <div className="profile-heading">
+      <div>
+        <h1>Account <span>settings.</span></h1>
+        <p>Manage your personal information and account preferences.</p>
+      </div>
+    </div>
+
+    <div className="profile-layout">
+      <section className="profile-card profile-identity">
+        <div className="profile-avatar-large">
+          {profile.name.trim().charAt(0).toUpperCase() || 'U'}
+        </div>
+
+        <h2>{profile.name || 'Your name'}</h2>
+        <p>{profile.email || 'No email added'}</p>
+
+        <span className="profile-status">
+          <i />
+          PERSONAL ACCOUNT
+        </span>
+      </section>
+
+      <section className="profile-card profile-details">
+        <div className="profile-section-heading">
+          <div>
+            <span className="eyebrow">PROFILE DETAILS</span>
+            <h2>Personal information</h2>
+          </div>
+          <span className="profile-edit-label">EDITABLE</span>
+        </div>
+
+        <label className="profile-field">
+          <span>FULL NAME</span>
+          <input
+            value={profile.name}
+            onChange={event =>
+              setProfile({ ...profile, name: event.target.value })
+            }
+            placeholder="Enter your full name"
+          />
+        </label>
+
+        <label className="profile-field">
+          <span>EMAIL ADDRESS</span>
+          <input
+            type="email"
+            value={profile.email}
+            onChange={event =>
+              setProfile({ ...profile, email: event.target.value })
+            }
+            placeholder="Enter your email address"
+          />
+        </label>
+
+        <label className="profile-field">
+          <span>USERNAME</span>
+          <input
+            value={profile.username ?? ''}
+            onChange={event =>
+              setProfile({ ...profile, username: event.target.value })
+            }
+            placeholder="Choose a username"
+          />
+        </label>
+
+        <label className="profile-field">
+          <span>PHONE NUMBER</span>
+          <input
+            type="tel"
+            value={profile.phone ?? ''}
+            onChange={event =>
+              setProfile({ ...profile, phone: event.target.value })
+            }
+            placeholder="Enter your phone number"
+          />
+        </label>
+
+        <div className="profile-divider" />
+
+        <div className="profile-section-heading">
+          <div>
+            <span className="eyebrow">ACCOUNT</span>
+            <h2>Account information</h2>
+          </div>
+        </div>
+
+        <div className="profile-account-info">
+          <span>ACCOUNT TYPE</span>
+          <strong>Personal workspace</strong>
+        </div>
+
+        <p className="profile-save-note">
+          <span />
+          Changes are saved automatically on this browser.
+        </p>
+      </section>
+    </div>
+  </section>
+)}
               <footer>
                 <span>BRIEFREADY © 2026</span>
                 <span>THINK BEYOND THE REQUEST.</span>

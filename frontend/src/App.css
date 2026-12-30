@@ -359,15 +359,19 @@ button {
 .brand-mark {
   width: 35px;
   height: 35px;
-  display: grid;
-  place-items: center;
+  object-fit: contain;
+  display: block;
   flex-shrink: 0;
   border-radius: 8px;
-  background: var(--lime);
-  color: #090d08;
-  font-weight: 900;
-  font-size: 17px;
   box-shadow: 0 0 22px #c7ff3930;
+}
+
+.intro-logo {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 8px;
 }
 
 .brand-name {
@@ -2351,4 +2355,239 @@ footer {
   .ripplemap-legend {
     gap: 12px;
   }
+}
+/* ── PROFILE ───────────────────────────────────────────── */
+
+.avatar {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.avatar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 26px #c7ff3950;
+}
+
+.profile-page {
+  width: 100%;
+  padding: 34px 0 52px;
+}
+
+.profile-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin: 22px 0 34px;
+}
+
+.profile-heading h1 {
+  margin: 0;
+}
+
+.profile-heading h1 span {
+  color: var(--lime);
+}
+
+.profile-heading p {
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.7fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.profile-card {
+  border: 1px solid var(--border, #303238);
+  border-radius: 16px;
+  background: var(--surface, #191a1f);
+  padding: 28px;
+}
+
+.profile-identity {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 105px;
+}
+
+.profile-avatar-large {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #10150b;
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.profile-identity h2 {
+  font-size: 20px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-identity > p {
+  color: var(--muted);
+  margin: 8px 0 18px;
+}
+
+.profile-team-tag {
+  border: 1px solid #c8ff5540;
+  color: var(--lime);
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.profile-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.profile-status i,
+.profile-save-note span {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-section-heading h2 {
+  margin: 8px 0 0;
+  font-size: 19px;
+}
+
+.profile-edit-label {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--lime);
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.profile-field > span {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+}
+
+.profile-field input,
+.profile-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid var(--border, #303238);
+  border-radius: 7px;
+  background: #111216;
+  color: var(--text, #f4f3ed);
+  font: inherit;
+  outline: none;
+  resize: vertical;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+  border-color: var(--lime);
+}
+
+.profile-divider {
+  height: 1px;
+  background: var(--border, #303238);
+  margin: 5px 0;
+}
+
+.profile-save-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .profile-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-identity {
+    position: static;
+  }
+
+  .profile-card {
+    padding: 21px;
+  }
+}
+/* PROFILE HEADING SPACING FIX */
+
+.profile-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: 28px;
+  margin-bottom: 42px;
+}
+
+.profile-heading h1 {
+  display: block;
+  position: relative;
+  line-height: 1.2;
+  margin: 0;
+  padding-bottom: 8px;
+}
+
+.profile-heading h1 span {
+  line-height: inherit;
+}
+
+.profile-heading p {
+  display: block;
+  position: relative;
+  line-height: 1.6;
+  margin: 12px 0 0;
 }
