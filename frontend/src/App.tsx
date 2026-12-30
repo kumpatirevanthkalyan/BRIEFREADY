@@ -430,7 +430,7 @@ function App() {
   const [saveMessage, setSaveMessage] = useState('')
   const [profile, setProfile] = useState<UserProfile>(() => {
   const defaultProfile: UserProfile = {
-    name: 'Kumpati Revanth Kalyan',
+   name: '',
     email: '',
     role: 'Team Lead',
     team: 'KAIRO',
